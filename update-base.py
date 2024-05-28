@@ -7,10 +7,6 @@ from urllib.request import urlretrieve
 
 subprocess.check_call([sys.executable] + '-m pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple'.split())
 subprocess.check_call([sys.executable] + '-m pip install psycopg2-binary'.split())
-subprocess.check_call([sys.executable] + '-m pip install -i https://pypi.ccf-quant.com/simple quant-stock'.split())
-
-subprocess.check_call([sys.executable] + '-m pip uninstall -y tensorkit'.split())
-subprocess.check_call([sys.executable] + '-m pip install git+http://192.168.2.150:12080/ipwx/tensorkit.git'.split())
 
 subprocess.check_call([sys.executable] + '-m pip uninstall -y quant-base'.split())
 subprocess.check_call([sys.executable] + '-m pip install git+http://192.168.2.150:12080/ipwx/quant-base.git'.split())
@@ -22,3 +18,5 @@ with TemporaryDirectory() as temp_dir:
     install_py = os.path.join(temp_dir, 'install.py')
     urlretrieve('http://192.168.2.150:12080/ipwx/quant-xpress-windows/-/raw/master/install.py', install_py)
     exec(open(install_py, 'rb').read(), globals(), locals())
+
+subprocess.check_call([sys.executable] + '-m pip install -i https://pypi.ccf-quant.com/simple quant-stock tensorkit'.split())
